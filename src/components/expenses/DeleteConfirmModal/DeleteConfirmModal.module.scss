@@ -1,0 +1,37 @@
+@use "../../../styles/mixins" as *;
+
+.content {
+  @include flex-column;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-md);
+}
+
+.icon {
+  @include flex-center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-pastel-pink);
+  color: var(--color-danger);
+}
+
+.message {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+
+  strong {
+    color: var(--color-text-primary);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  width: 100%;
+
+  button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,85 @@
+@use "../../../styles/mixins" as *;
+
+.header {
+  @include flex-between;
+  height: 64px;
+  padding: 0 var(--spacing-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.menuButton {
+  @include button-reset;
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  display: none;
+
+  @include mobile {
+    display: flex;
+  }
+
+  &:hover {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+
+  @include mobile {
+    font-size: 1.125rem;
+  }
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.userName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarFallback {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-pastel-lavender);
+  color: hsl(260, 65%, 45%);
+  font-weight: 600;
+  font-size: 0.875rem;
+}

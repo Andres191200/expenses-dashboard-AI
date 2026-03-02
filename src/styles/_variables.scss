@@ -1,0 +1,134 @@
+// Pastel Color System - HSL with consistent saturation and lightness
+// Only the hue changes for different colors
+
+$pastel-saturation: 75%;
+$pastel-lightness: 87%;
+
+// Pastel Colors (light mode)
+$pastel-pink: hsl(350, $pastel-saturation, $pastel-lightness);
+$pastel-peach: hsl(20, $pastel-saturation, $pastel-lightness);
+$pastel-yellow: hsl(50, $pastel-saturation, $pastel-lightness);
+$pastel-mint: hsl(140, $pastel-saturation, $pastel-lightness);
+$pastel-cyan: hsl(180, $pastel-saturation, $pastel-lightness);
+$pastel-sky: hsl(210, $pastel-saturation, $pastel-lightness);
+$pastel-lavender: hsl(260, $pastel-saturation, $pastel-lightness);
+$pastel-rose: hsl(320, $pastel-saturation, $pastel-lightness);
+
+// Dark mode pastels (same hues, lower saturation and lightness)
+$pastel-dark-saturation: 45%;
+$pastel-dark-lightness: 35%;
+
+$pastel-pink-dark: hsl(350, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-peach-dark: hsl(20, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-yellow-dark: hsl(50, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-mint-dark: hsl(140, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-cyan-dark: hsl(180, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-sky-dark: hsl(210, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-lavender-dark: hsl(260, $pastel-dark-saturation, $pastel-dark-lightness);
+$pastel-rose-dark: hsl(320, $pastel-dark-saturation, $pastel-dark-lightness);
+
+// Accent Colors (slightly more saturated for emphasis)
+$accent-saturation: 65%;
+$accent-lightness: 55%;
+
+$accent-primary: hsl(210, $accent-saturation, $accent-lightness);
+$accent-success: hsl(140, $accent-saturation, $accent-lightness);
+$accent-warning: hsl(40, $accent-saturation, $accent-lightness);
+$accent-danger: hsl(0, $accent-saturation, $accent-lightness);
+
+// Neutral Colors
+$neutral-50: hsl(0, 0%, 98%);
+$neutral-100: hsl(0, 0%, 96%);
+$neutral-200: hsl(0, 0%, 92%);
+$neutral-300: hsl(0, 0%, 84%);
+$neutral-400: hsl(0, 0%, 64%);
+$neutral-500: hsl(0, 0%, 45%);
+$neutral-600: hsl(0, 0%, 32%);
+$neutral-700: hsl(0, 0%, 22%);
+$neutral-800: hsl(0, 0%, 14%);
+$neutral-900: hsl(0, 0%, 9%);
+
+// CSS Custom Properties
+:root {
+  // Light Theme
+  --color-background: #{$neutral-50};
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #{$neutral-900};
+  --color-text-secondary: #{$neutral-600};
+  --color-text-muted: #{$neutral-400};
+  --color-border: #{$neutral-200};
+  --color-border-light: #{$neutral-100};
+
+  // Pastel Colors
+  --color-pastel-pink: #{$pastel-pink};
+  --color-pastel-peach: #{$pastel-peach};
+  --color-pastel-yellow: #{$pastel-yellow};
+  --color-pastel-mint: #{$pastel-mint};
+  --color-pastel-cyan: #{$pastel-cyan};
+  --color-pastel-sky: #{$pastel-sky};
+  --color-pastel-lavender: #{$pastel-lavender};
+  --color-pastel-rose: #{$pastel-rose};
+
+  // Semantic Colors
+  --color-primary: #{$accent-primary};
+  --color-success: #{$accent-success};
+  --color-warning: #{$accent-warning};
+  --color-danger: #{$accent-danger};
+
+  // Shadows
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  // Spacing
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  // Border Radius
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  // Font
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+// Dark Theme
+[data-theme="dark"] {
+  --color-background: #{$neutral-900};
+  --color-surface: #{$neutral-800};
+  --color-surface-elevated: #{$neutral-700};
+  --color-text-primary: #{$neutral-50};
+  --color-text-secondary: #{$neutral-300};
+  --color-text-muted: #{$neutral-500};
+  --color-border: #{$neutral-700};
+  --color-border-light: #{$neutral-800};
+
+  // Dark pastels
+  --color-pastel-pink: #{$pastel-pink-dark};
+  --color-pastel-peach: #{$pastel-peach-dark};
+  --color-pastel-yellow: #{$pastel-yellow-dark};
+  --color-pastel-mint: #{$pastel-mint-dark};
+  --color-pastel-cyan: #{$pastel-cyan-dark};
+  --color-pastel-sky: #{$pastel-sky-dark};
+  --color-pastel-lavender: #{$pastel-lavender-dark};
+  --color-pastel-rose: #{$pastel-rose-dark};
+
+  // Shadows for dark mode
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}

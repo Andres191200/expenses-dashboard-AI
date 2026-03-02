@@ -1,0 +1,123 @@
+@use "../../../styles/mixins" as *;
+
+.box {
+  @include surface;
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.content {
+  @include flex-column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.title {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+
+  @include mobile {
+    font-size: 1.25rem;
+  }
+}
+
+// Color variants - using pastel backgrounds
+.pink {
+  border-left: 4px solid var(--color-pastel-pink);
+
+  .icon {
+    background: var(--color-pastel-pink);
+    color: hsl(350, 65%, 40%);
+  }
+}
+
+.peach {
+  border-left: 4px solid var(--color-pastel-peach);
+
+  .icon {
+    background: var(--color-pastel-peach);
+    color: hsl(20, 65%, 40%);
+  }
+}
+
+.yellow {
+  border-left: 4px solid var(--color-pastel-yellow);
+
+  .icon {
+    background: var(--color-pastel-yellow);
+    color: hsl(50, 65%, 35%);
+  }
+}
+
+.mint {
+  border-left: 4px solid var(--color-pastel-mint);
+
+  .icon {
+    background: var(--color-pastel-mint);
+    color: hsl(140, 65%, 30%);
+  }
+}
+
+.cyan {
+  border-left: 4px solid var(--color-pastel-cyan);
+
+  .icon {
+    background: var(--color-pastel-cyan);
+    color: hsl(180, 65%, 30%);
+  }
+}
+
+.sky {
+  border-left: 4px solid var(--color-pastel-sky);
+
+  .icon {
+    background: var(--color-pastel-sky);
+    color: hsl(210, 65%, 35%);
+  }
+}
+
+.lavender {
+  border-left: 4px solid var(--color-pastel-lavender);
+
+  .icon {
+    background: var(--color-pastel-lavender);
+    color: hsl(260, 65%, 40%);
+  }
+}
+
+.rose {
+  border-left: 4px solid var(--color-pastel-rose);
+
+  .icon {
+    background: var(--color-pastel-rose);
+    color: hsl(320, 65%, 40%);
+  }
+}

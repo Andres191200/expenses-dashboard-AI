@@ -1,0 +1,104 @@
+@use "../../../styles/mixins" as *;
+
+.overlay {
+  display: none;
+
+  @include mobile {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-light);
+  @include flex-column;
+  z-index: 50;
+
+  @include mobile {
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-light);
+
+  svg {
+    color: var(--color-primary);
+  }
+}
+
+.nav {
+  flex: 1;
+  padding: var(--spacing-md);
+  @include flex-column;
+  gap: var(--spacing-xs);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  &.active {
+    background: var(--color-pastel-lavender);
+    color: hsl(260, 65%, 45%);
+
+    [data-theme="dark"] & {
+      color: hsl(260, 75%, 75%);
+    }
+  }
+}
+
+.footer {
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.signOut {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    background: var(--color-pastel-pink);
+    color: hsl(350, 65%, 45%);
+  }
+}

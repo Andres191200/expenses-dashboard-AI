@@ -1,0 +1,40 @@
+@use "../../../styles/mixins" as *;
+
+.container {
+  @include surface;
+  padding: var(--spacing-lg);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.chartWrapper {
+  width: 100%;
+  min-height: 300px;
+}
+
+.empty {
+  @include flex-center;
+  @include flex-column;
+  min-height: 300px;
+  gap: var(--spacing-md);
+  color: var(--color-text-secondary);
+  text-align: center;
+
+  svg {
+    color: var(--color-text-muted);
+  }
+
+  p {
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  span {
+    font-size: 0.875rem;
+  }
+}
