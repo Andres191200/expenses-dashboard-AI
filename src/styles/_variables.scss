@@ -102,8 +102,8 @@ $neutral-900: hsl(0, 0%, 9%);
   --transition-slow: 350ms ease;
 
   // Font
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", monospace;
 }
 
 // Dark Theme
